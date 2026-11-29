@@ -25,6 +25,8 @@ The model reads four tokens and generates them in reverse order. Training and
 test sequences are disjoint, with the same ten-token vocabulary. The default has
 **43,300 parameters**: two encoder and decoder blocks, width 32, four attention
 heads and feed-forward width 64. It uses pre-normalization and log probabilities.
+Layer normalization learns one shared scale and bias; the paper uses per-feature
+parameters. The saved run and parameter count describe this teaching variant.
 
 The [saved CPU run](examples/reversal/report.json) reached **497/512 correct tokens**
 and **119/128 complete sequences** after 600 updates. The
